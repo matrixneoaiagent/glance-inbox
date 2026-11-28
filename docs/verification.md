@@ -10,8 +10,8 @@ re-running them; the exact commands are in
 
 ```console
 $ npm test
-ℹ tests 81
-ℹ pass 81
+ℹ tests 88
+ℹ pass 88
 ℹ fail 0
 ℹ duration_ms ~1300
 ```
@@ -55,6 +55,30 @@ dist/assets/index-*.js          23.85 kB
 dist/assets/bridge-*.js         83.50 kB
 ✓ built
 ```
+
+## Static interactive demo
+
+```console
+$ npm run demo:build
+✓ 16 modules transformed.
+docs/demo/index.html                  0.90 kB
+docs/demo/assets/demo-*.css           7.34 kB
+docs/demo/assets/demo-*.js           39.31 kB
+✓ built
+```
+
+`docs/demo/index.html` references its assets with `./assets/...`, so the build
+works under `https://matrixneoaiagent.github.io/glance-inbox/demo/` and from a
+plain static file server. The bundle contains no `fetch(`, `/api`,
+`XMLHttpRequest`, `tapi.telegram` or token string.
+
+Playwright (Chromium 151) loaded the built page under
+`/glance-inbox/demo/`, clicked through inbox → digest → draft → confirm →
+six-second undo → sent, then tested the actual undo-to-cancel path, both
+rejection deep links and a 390 px touch viewport. Result: **37/37 assertions**,
+**0 console errors**, **0 page errors**, **0 failed requests**, **0 `/api`
+requests**, **0 Telegram requests**. Every request was a document or asset of
+the demo itself. Screenshots: `docs/screenshots/demo-static/`.
 
 ## Package
 

@@ -23,8 +23,8 @@ npm test
 Expected tail:
 
 ```
-ℹ tests 81
-ℹ pass 81
+ℹ tests 88
+ℹ pass 88
 ℹ fail 0
 ```
 
@@ -52,6 +52,27 @@ DEMO PASS
 
 It takes about seven seconds because it waits through the real 6,000 ms undo
 window. No token, no network call to Telegram, no money.
+
+## 2b. Static browser demo (zero install)
+
+Open the hosted build:
+
+<https://matrixneoaiagent.github.io/glance-inbox/demo/>
+
+Or build it yourself:
+
+```bash
+npm run demo:build
+python3 -m http.server 8000 --directory docs
+# open http://127.0.0.1:8000/demo/
+```
+
+The page needs no Node, server API or token at runtime. It imports the app’s
+`src/state/reducer.js` and `src/state/screens.js`, runs the fixture service with
+a mock bot, and keeps a sticky label reading “STATIC FIXTURE DEMO — no bot, no
+network, sends are simulated”. Deep links: `?scenario=inbox`, `digest`, `draft`,
+`confirm`, `undo`, `sent`, `cancelled`, `unpinned`, `undo-expired`. Keyboard:
+Enter, ArrowUp/Down, Esc, R. Touch: tap/swipe the screen or use the buttons.
 
 ## 3. Build and run the app
 

@@ -24,6 +24,8 @@ Built for **Heads Up: Even Realities Hackathon by TVM Ventures & Daos Hub**
 
 **Demo:** [68-second captioned simulator recording](https://matrixneoaiagent.github.io/glance-inbox/) · [MP4](docs/demo.mp4) · [what the video shows](docs/video.md).
 
+**Interactive demo:** [**Try the static browser demo**](https://matrixneoaiagent.github.io/glance-inbox/demo/) — zero install, no server, no bot token, no network calls. It reuses the same 576 × 288 screen strings and reducer from `src/state/`, and every send is a labelled fixture. Deep links: `?scenario=digest`, `?scenario=undo`, `?scenario=unpinned`, `?scenario=undo-expired`.
+
 > Status: submission-ready local build. No production deployment, no real bot
 > token in the repo, no message persistence. The default mode replays a
 > synthetic Telegram fixture (shaped like Bot API updates) and labels every
@@ -163,10 +165,11 @@ git clone https://github.com/matrixneoaiagent/glance-inbox
 cd glance-inbox
 npm install
 
-npm test          # 81 tests, node --test
+npm test          # 88 tests, node --test
 npm run demo      # one-command fixture demo, prints JSON receipts
 
 npm run build     # tsc --noEmit + vite build → dist/
+npm run demo:build # static interactive demo → docs/demo/
 npm start         # http://localhost:8782
 ```
 
@@ -189,12 +192,30 @@ six-second undo window. It ends with `DEMO PASS` and checks:
 - unpinned chat is rejected,
 - receipts contain no message text.
 
+### Static interactive demo (no install)
+
+`npm run demo:build` writes `docs/demo/index.html` plus hashed assets with
+relative URLs. It is the build used by
+[matrixneoaiagent.github.io/glance-inbox/demo](https://matrixneoaiagent.github.io/glance-inbox/demo/).
+The page imports `src/state/reducer.js` and `src/state/screens.js` directly and
+runs the fixture `server/service.mjs` in the browser with `createMockBot()`.
+There is no `fetch`, no `/api`, no WebSocket and no Telegram token in the bundle.
+The six-second undo is a real browser timer; the transport is mocked and the
+`SENT (FIXTURE)` screen plus `send.sent mocked=true` receipt say so.
+
+Scenarios: `inbox`, `digest`, `draft`, `confirm`, `undo`, `sent`, `cancelled`,
+`unpinned` and `undo-expired` via `?scenario=<id>`. Keyboard: Enter = tap,
+ArrowUp/Down = swipe, Esc = back, R = restart. Touch: tap the screen or use the
+on-screen buttons; vertical swipes on the screen work too. The yellow sticky
+ribbon is always visible and reads “STATIC FIXTURE DEMO — no bot, no network,
+sends are simulated”.
+
 ### Judge verification (exact output)
 
 ```text
 $ npm test
-ℹ tests 81
-ℹ pass 81
+ℹ tests 88
+ℹ pass 88
 ℹ fail 0
 
 $ npm run demo
@@ -484,7 +505,7 @@ without `chatId` still work for the single-chat case and are covered by tests.
 
 ## Tests
 
-`npm test` runs 81 tests with `node --test` and no test framework dependency:
+`npm test` runs 88 tests with `node --test` and no test framework dependency:
 
 | Area | File |
 |---|---|
@@ -500,19 +521,21 @@ without `chatId` still work for the single-chat case and are covered by tests.
 | WAV wrapping and STT multipart request | `test/stt.test.mjs` |
 | poller offset/error handling | `test/poller.test.mjs` |
 | tap de-duplication | `test/input.test.mjs` |
+| static demo scenarios and rejections | `test/demo.test.mjs` |
 | `.env` loader | `test/env.test.mjs` |
 | config defaults, mode, pin validation | `test/config.test.mjs` |
 
 The front-end logic (`src/state/*.js`) is plain ESM so the same code runs under
 `node --test` and inside Vite; no browser or SDK is needed for those tests.
-CI runs `npm ci`, `npm test` and `npm run build` on every push/PR
-(`.github/workflows/test.yml`).
+CI runs `npm ci`, `npm test`, `npm run build` and `npm run demo:build` on every
+push/PR (`.github/workflows/test.yml`).
 
 ## Verification performed
 
-- `npm test`: **81 passing, 0 failing**.
+- `npm test`: **88 passing, 0 failing**.
 - `npm run demo`: **DEMO PASS**, including real 6-second wait.
 - `npm run build`: TypeScript strict check + Vite build succeed.
+- `npm run demo:build`: static demo at `docs/demo/` with relative asset URLs.
 - `npm run pack`: `glance-inbox.ehpk`, ~46.9 KB,
   `min_app_version 2.2.10 (SDK 0.0.16)`.
 - Live mode against a **local Bot API mock** over real HTTP: poller ingested a

@@ -12,6 +12,7 @@
     "build": "tsc --noEmit && vite build",
     "start": "node server/index.mjs",
     "demo": "node scripts/demo.mjs",
+    "demo:build": "vite build --config vite.demo.config.ts",
     "test": "node --test test/*.test.mjs",
     "simulate": "evenhub-simulator http://localhost:5173",
     "pack": "node scripts/pack.mjs",

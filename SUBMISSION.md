@@ -51,7 +51,7 @@ during the hackathon. See `NOTICE`.
 |---|---|---|
 | Usefulness on G2 | 30% | One card, two lines, sender + chat; digest in one swipe; reply in one tap |
 | Read and write | 25% | Tap → voice/AI draft → SEND/EDIT/SKIP → 6s undo; double tap exits |
-| Technical execution | 20% | 81 tests; mock Bot API integration; poller backoff; `.ehpk` packs; strict TS |
+| Technical execution | 20% | 88 tests; mock Bot API integration; poller backoff; `.ehpk` packs; strict TS |
 | UX for display and voice | 15% | Three text containers with brightness hierarchy; 42-column wrap; no dashboard |
 | Business potential and safety | 10% | Pins, allow-list, redaction, bounded memory, server-only token, pairing gate |
 
@@ -147,7 +147,7 @@ hard cuts; the total must stay under 3:00.
 | 1:25–1:45 | Swipe to `> EDIT`, tap → alternate draft; swipe back to `> SEND` | “Swipe to edit or skip. The draft is short enough to read at a glance.” |
 | 1:45–2:10 | Tap SEND → `SENDING IN 6s`; wait to 2s, tap UNDO → `CANCELLED` | “Confirm is explicit. The server holds the Bot API call for six seconds. Tap UNDO and nothing is sent.” |
 | 2:10–2:30 | Repeat send, let it expire → `SENT (FIXTURE)`; cut to terminal `npm run demo` showing `send.sent`, `expired`, `chat_not_pinned` | “In fixture mode the transport is mocked and labelled. The same code path sends through the real Bot API when a token is set. Late undo is rejected; unpinned chats are rejected.” |
-| 2:30–2:45 | Terminal `npm test` summary, `npm run pack` output, `app.json` whitelist | “81 tests, including a mock Bot API. TypeScript strict build. Packs to `.ehpk` with the SDK floor.” |
+| 2:30–2:45 | Terminal `npm test` summary, `npm run pack` output, `app.json` whitelist | “88 tests, including a mock Bot API. TypeScript strict build. Packs to `.ehpk` with the SDK floor.” |
 | 2:45–3:00 | Architecture diagram / repo README | “Read and write, in seconds, with the token on the server. Glance Inbox, track 01 and Best Telegram integration.” |
 
 If the simulator is unavailable on the recording machine, record the browser

@@ -1,0 +1,6 @@
+[
+  { "id": "-1001000000001", "label": "WORK", "kind": "group", "title": "Acme product - #standup" },
+  { "id": "-1001000000002", "label": "EVEN NEWS", "kind": "channel", "title": "Even Realities developers" },
+  { "id": "-1001000000003", "label": "DESIGN", "kind": "channel", "title": "Glasses UI notes" },
+  { "id": "-1001000000004", "label": "OPS", "kind": "channel", "title": "Even Realities operations" }
+]

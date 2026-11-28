@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Glance Inbox — Telegram at a glance on Even G2</title>
-<meta name="description" content="Glance Inbox puts one pinned Telegram message on Even G2, with a 3-bullet digest, voice/AI-draft replies and a six-second undo. Simulator demo, 81 tests.">
+<meta name="description" content="Glance Inbox puts one pinned Telegram message on Even G2, with a 3-bullet digest, voice/AI-draft replies and a six-second undo. Static browser demo, no install, 88 tests.">
+<link rel="icon" href="data:,">
 <meta property="og:title" content="Glance Inbox — Telegram at a glance on Even G2">
 <meta property="og:description" content="One pinned message, a 3-bullet digest, a voice/AI draft and a six-second undo. Recorded in the Even Hub simulator.">
 <meta property="og:type" content="website">
@@ -92,6 +93,46 @@
     font-size: 12px;
   }
   .chip b { color: var(--bright); font-weight: 700; }
+  .demo-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin: 0 0 28px;
+  }
+  .try-demo {
+    display: inline-flex;
+    flex-direction: column;
+    border: 1px solid #78e69a;
+    background: #0e2a18;
+    color: var(--bright);
+    padding: 14px 22px;
+    border-radius: 5px;
+    font-family: var(--mono);
+    font-size: clamp(16px, 2vw, 20px);
+    font-weight: 700;
+    line-height: 1.15;
+    box-shadow: 0 0 38px rgba(50, 220, 110, .22);
+  }
+  .try-demo span {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: .05em;
+    margin-top: 5px;
+  }
+  .try-demo:hover {
+    background: #143a21;
+    border-color: #a5ffbc;
+    text-decoration: none;
+  }
+  .demo-cta-note {
+    color: var(--dim);
+    font-family: var(--mono);
+    font-size: 12px;
+    max-width: 430px;
+    line-height: 1.55;
+  }
   .video-shell {
     border: 1px solid var(--line-2);
     background: #020402;
@@ -231,11 +272,16 @@
       <span>Tap to reply by voice; if STT is off, confirm a labelled AI draft, then use the six-second undo before the Bot API call.</span>
     </p>
     <div class="chips">
-      <span class="chip"><b>81/81</b> tests pass</span>
+      <span class="chip"><b>88/88</b> tests pass</span>
+      <span class="chip"><b>TRY IT</b> no install</span>
       <span class="chip"><b>DEMO PASS</b></span>
       <span class="chip"><b>576 × 288</b> monochrome</span>
       <span class="chip"><b>1:08</b> captioned demo</span>
       <span class="chip"><b>Even Hub SDK</b> 0.0.16</span>
+    </div>
+    <div class="demo-cta">
+      <a class="try-demo" href="demo/?scenario=inbox">Try the interactive demo <span>static build · no install · no bot token · 6-second undo</span></a>
+      <span class="demo-cta-note">Runs entirely in your browser from fixtures: the same 576 × 288 screen and reducer, with simulated sends. Nothing leaves the page.</span>
     </div>
     <div class="video-shell">
       <video controls preload="metadata" poster="screenshots/demo-poster.png" width="1280" height="720">
@@ -277,13 +323,13 @@
 
     <section id="verify">
       <div class="eyebrow">Verify it yourself</div>
-      <h2>81 tests. One command demo. No token needed.</h2>
+      <h2>88 tests. One click demo. No token needed.</h2>
       <div class="verify">
         <div class="term">
           <div><span class="p">$</span> git clone https://github.com/matrixneoaiagent/glance-inbox</div>
           <div><span class="p">$</span> npm install</div>
           <div><span class="p">$</span> npm test</div>
-          <div class="dim">tests 81 · pass 81 · fail 0</div>
+          <div class="dim">tests 88 · pass 88 · fail 0</div>
           <div><span class="p">$</span> npm run demo</div>
           <div class="dim">undoWindowSixSeconds: true · sendMocked: true</div>
           <div class="ok">DEMO PASS</div>
@@ -291,6 +337,7 @@
           <div class="dim">http://localhost:8782/?web=1</div>
         </div>
         <div class="links">
+          <a class="btn" href="demo/?scenario=inbox">Interactive demo <span>static fixtures · no bot, no token, no network</span></a>
           <a class="btn" href="https://github.com/matrixneoaiagent/glance-inbox">Source on GitHub <span>matrixneoaiagent/glance-inbox</span></a>
           <a class="btn" href="https://github.com/matrixneoaiagent/glance-inbox/blob/main/docs/judge-commands.md">Judge commands <span>tests, demo, simulator, live bot path</span></a>
           <a class="btn" href="https://github.com/matrixneoaiagent/glance-inbox/blob/main/SUBMISSION.md">Submission notes <span>track fit, weights, video shot list</span></a>
