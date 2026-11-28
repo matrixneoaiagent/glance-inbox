@@ -1,0 +1,103 @@
+[
+  {
+    "update_id": 5001,
+    "message": {
+      "message_id": 101,
+      "date": 1795851660,
+      "chat": { "id": -1001000000001, "type": "supergroup", "title": "Acme product - #standup" },
+      "from": { "id": 7001, "is_bot": false, "first_name": "Dana", "last_name": "Petrescu", "username": "danap" },
+      "text": "Can you review the Q4 numbers before the 3pm call? The deck is in the shared drive."
+    }
+  },
+  {
+    "update_id": 5002,
+    "channel_post": {
+      "message_id": 201,
+      "date": 1795852020,
+      "chat": { "id": -1001000000002, "type": "channel", "title": "Even Realities developers", "username": "evendevs" },
+      "sender_chat": { "id": -1001000000002, "type": "channel", "title": "Even Realities developers" },
+      "text": "SDK 0.0.16 is live: five text brightness levels, zOrderIndex and long-press events. Questions: devrel@evenrealities.com or +1 (415) 555-0132."
+    }
+  },
+  {
+    "update_id": 5003,
+    "channel_post": {
+      "message_id": 301,
+      "date": 1795852320,
+      "chat": { "id": -1001000000003, "type": "channel", "title": "Glasses UI notes" },
+      "sender_chat": { "id": -1001000000003, "type": "channel", "title": "Glasses UI notes" },
+      "text": "Ring guide updated. Swipe up from the root to open the digest."
+    }
+  },
+  {
+    "update_id": 5004,
+    "message": {
+      "message_id": 401,
+      "date": 1795852400,
+      "chat": { "id": 9001, "type": "private", "first_name": "Unknown", "username": "prize_claim" },
+      "from": { "id": 9001, "is_bot": false, "first_name": "Unknown", "username": "prize_claim" },
+      "text": "Congratulations! You won $5,000. Call +1 202 555 0199 to claim."
+    }
+  },
+  {
+    "update_id": 5005,
+    "message": {
+      "message_id": 102,
+      "date": 1795852500,
+      "chat": { "id": -1001000000001, "type": "supergroup", "title": "Acme product - #standup" },
+      "from": { "id": 7002, "is_bot": false, "first_name": "Marco", "last_name": "Silva", "username": "marcos" },
+      "text": "Also add the Q4 slide to the board deck before tomorrow."
+    }
+  },
+  {
+    "update_id": 5006,
+    "channel_post": {
+      "message_id": 302,
+      "date": 1795852600,
+      "chat": { "id": -1001000000003, "type": "channel", "title": "Glasses UI notes" },
+      "sender_chat": { "id": -1001000000003, "type": "channel", "title": "Glasses UI notes" },
+      "photo": [{ "file_id": "fixture-photo", "width": 576, "height": 288 }],
+      "caption": ""
+    }
+  },
+  {
+    "update_id": 5007,
+    "channel_post": {
+      "message_id": 501,
+      "date": 1795852700,
+      "chat": { "id": -1001000000009, "type": "channel", "title": "Unrelated alpha channel" },
+      "sender_chat": { "id": -1001000000009, "type": "channel", "title": "Unrelated alpha channel" },
+      "text": "This channel is not pinned, so the app must not show it."
+    }
+  },
+  {
+    "update_id": 5001,
+    "message": {
+      "message_id": 101,
+      "date": 1795851660,
+      "chat": { "id": -1001000000001, "type": "supergroup", "title": "Acme product - #standup" },
+      "from": { "id": 7001, "is_bot": false, "first_name": "Dana", "last_name": "Petrescu", "username": "danap" },
+      "text": "Can you review the Q4 numbers before the 3pm call? The deck is in the shared drive."
+    }
+  },
+  {
+    "update_id": 5009,
+    "message": {
+      "message_id": 103,
+      "date": 1795853100,
+      "chat": { "id": -1001000000001, "type": "supergroup", "title": "Acme product - #standup" },
+      "from": { "id": 7003, "is_bot": false, "first_name": "Priya", "last_name": "Nair", "username": "priyan" },
+      "text": "Thanks, the deck looks good now."
+    }
+  },
+  {
+    "update_id": 5010,
+    "channel_post": {
+      "message_id": 202,
+      "date": 1795853700,
+      "chat": { "id": -1001000000002, "type": "channel", "title": "Even Realities developers", "username": "evendevs" },
+      "sender_chat": { "id": -1001000000002, "type": "channel", "title": "Even Realities developers" },
+      "text": "Heads Up submissions close Nov 29, 23:59 Dubai. Questions: devrel@evenrealities.com"
+    }
+  }
+]

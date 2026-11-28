@@ -1,0 +1,23 @@
+{
+  "package_id": "com.glanceinbox.g2",
+  "edition": "202601",
+  "name": "Glance Inbox",
+  "version": "1.0.0",
+  "min_sdk_version": "0.0.16",
+  "entrypoint": "index.html",
+  "permissions": [
+    {
+      "name": "network",
+      "desc": "Fetches pinned Telegram messages, digests and reply drafts from the Glance Inbox backend.",
+      "whitelist": [
+        "http://localhost:8782",
+        "http://127.0.0.1:8782"
+      ]
+    },
+    {
+      "name": "g2-microphone",
+      "desc": "Records a short voice reply that is transcribed by the Glance Inbox backend."
+    }
+  ],
+  "supported_languages": ["en"]
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.ehpk
+.env
+.env.*
+!.env.example
+.probe/
+.app.pack.json
+.DS_Store
+npm-debug.log*
+coverage/

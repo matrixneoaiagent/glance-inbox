@@ -1,0 +1,11 @@
+Glance Inbox
+Copyright (c) 2026 Glance Inbox contributors
+
+This project started from the official Even Hub minimal template:
+https://github.com/even-realities/evenhub-templates (commit 8cb0135)
+Copyright (c) 2026 David Yu / Even Realities, MIT License.
+
+It uses @evenrealities/even_hub_sdk (MIT), @evenrealities/evenhub-cli (MIT)
+and @evenrealities/evenhub-simulator (MIT) as npm dependencies.
+
+The MIT text for this project is in LICENSE.

@@ -1,0 +1,30 @@
+{
+  "name": "glance-inbox",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Telegram at a glance on Even G2: pinned chats, a 3-bullet digest, voice replies and a 6-second undo.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "demo": "node scripts/demo.mjs",
+    "test": "node --test test/*.test.mjs",
+    "simulate": "evenhub-simulator http://localhost:5173",
+    "pack": "node scripts/pack.mjs",
+    "telegram:live": "node scripts/telegram-live.mjs"
+  },
+  "dependencies": {
+    "@evenrealities/even_hub_sdk": "0.0.16"
+  },
+  "devDependencies": {
+    "@evenrealities/evenhub-cli": "0.2.0",
+    "@evenrealities/evenhub-simulator": "0.9.5",
+    "typescript": "5.7.3",
+    "vite": "5.4.11"
+  },
+  "license": "MIT"
+}
