@@ -3,8 +3,7 @@
 DoraHacks: [Heads Up: Even Realities Hackathon by TVM Ventures & Daos Hub](https://dorahacks.io/hackathon/even-realities/detail), id 2477.
 
 **Deadline shown on the DoraHacks page: 2026/11/29 19:59 UTC** (23:59 Dubai,
-GMT+4). The brief circulated internally said 17:59Z; the page is the source of
-truth used here.
+GMT+4). The page is the source of truth used here.
 
 ## Track fit
 
@@ -34,6 +33,17 @@ reply by voice or an AI draft. Glance Inbox implements exactly that loop:
 - Pins double as the allow-list; the bot token never reaches the WebView.
 - `scripts/telegram-live.mjs` lets a judge with a token verify the same client
   without installing the app.
+
+### Disclosure: what existed before 23 November
+
+No Glance Inbox application code predates 23 November 2026; the first commit
+in the repository is 2026-11-28. The project started from the official Even Hub
+minimal template (`evenhub-templates/minimal`, commit `8cb0135`, MIT,
+copyright David Yu / Even Realities) and uses `@evenrealities/even_hub_sdk`
+0.0.16 (MIT), the Even Hub CLI 0.2.0 and simulator 0.9.5, Vite 5.4.11 and
+TypeScript 5.7.3. The Telegram integration is the public Bot API; no Telegram
+SDK is bundled. The app code, manifest, fixtures, tests and docs were written
+during the hackathon. See `NOTICE`.
 
 ### Judging weights
 

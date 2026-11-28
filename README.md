@@ -7,18 +7,30 @@ Built for **Heads Up: Even Realities Hackathon by TVM Ventures & Daos Hub**
 (DoraHacks 2477), track **01 Messaging & News**, also entered for the special
 **Best Telegram integration** prize.
 
-**Demo:** [68-second captioned simulator recording](https://matrixneoaiagent.github.io/glance-inbox/) · [MP4](docs/demo.mp4) · [what the video shows](docs/video.md).
+![Glance Inbox inbox on the Even G2 framebuffer](docs/screenshots/simulator-glasses.png)
 
-![Glance Inbox in the Even Hub simulator](docs/screenshots/simulator-glasses.png)
+## What you see in 30 seconds
+
+- `WORK - 1/6`: one pinned message at a time, with sender, time and the first two lines.
+- Swipe down: the next pinned message. Swipe up: `DIGEST - 2 PINNED`, one redacted bullet per pinned chat (channels where available, groups as fallback, max three).
+- Tap: record a five-second voice reply. With no STT key the screen says `STT OFF - AI DRAFT` and uses a deterministic draft; no transcript is invented.
+- Swipe to `> SEND / EDIT / SKIP`; tap confirms the selected action.
+- `SENDING IN 6s`: the server holds the Bot API call and shows `TAP UNDO`; undo cancels with zero sends.
+- After the window: `SENT` live, or `SENT (FIXTURE)` when the transport is the local mock.
+- Pins are the inbox and the allow-list; an unpinned chat is rejected at ingestion and its text is not stored.
+- The bot token stays in the Node process; the queue is 50 messages in memory; receipts carry ids and character counts, not text.
+- Double tap exits through the system confirmation dialog. The G2 path is the SDK containers; the browser fallback renders the same strings.
+
+**Demo:** [68-second captioned simulator recording](https://matrixneoaiagent.github.io/glance-inbox/) · [MP4](docs/demo.mp4) · [what the video shows](docs/video.md).
 
 > Status: submission-ready local build. No production deployment, no real bot
 > token in the repo, no message persistence. The default mode replays a
 > synthetic Telegram fixture (shaped like Bot API updates) and labels every
 > mocked send as `SENT (FIXTURE)`.
 
-| Inbox | Digest | Undo window |
-|---|---|---|
-| ![Inbox on G2](docs/screenshots/simulator-glasses.png) | ![Digest on G2](docs/screenshots/simulator-digest.png) | ![Undo on G2](docs/screenshots/simulator-undo.png) |
+| Digest | Undo window |
+|---|---|
+| ![Digest on G2](docs/screenshots/simulator-digest.png) | ![Undo on G2](docs/screenshots/simulator-undo.png) |
 
 ---
 
@@ -50,8 +62,9 @@ action in seconds.
 - One card at a time: chat, position, sender, time and the first **two lines** of
   the message. No phone, no scrollback.
 - **Swipe down** = next message. **Swipe up** = digest.
-- Digest = at most **three bullets**, one per pinned channel, newest first.
-  Phone numbers and emails are redacted before they reach the glass.
+- Digest = at most **three bullets**, one per pinned channel where available
+  (pinned groups are the fallback), newest first. Phone numbers and emails are
+  redacted before they reach the glass.
 
 ### Write
 
@@ -84,6 +97,21 @@ action in seconds.
 
 Read-only by default: the app never sends until the user confirms a draft, and
 the confirm creates a cancellable job rather than calling Telegram inline.
+
+### What it can and cannot do
+
+| | |
+|---|---|
+| **Can** | Read text and captions from chats the bot has been added to **and** that are present in `fixtures/pins.json` (or `GLANCE_PINS`). |
+| **Can** | Build a digest of at most three bullets, redact emails/phones/tokens, draft a short reply, and send only after an explicit confirm. |
+| **Can** | Hold one send server-side for six seconds and cancel it with `UNDO`; a late undo gets HTTP 409 `expired` and cannot unsend. |
+| **Can** | Run with no token in fixture mode and label every mock send `SENT (FIXTURE)`; run live against the Bot API when a token is set. |
+| **Cannot** | Read a chat the bot was not added to, another app's notifications, or message history from before the bot joined. |
+| **Cannot** | Send as you: every message goes out as the bot, not your personal Telegram account. |
+| **Cannot** | Download media or read photos/files/stickers; the normalizer keeps text and captions only, and a post with neither is rejected as `no_text`. |
+| **Cannot** | Persist messages or survive a restart: the 50-message queue and pending sends are in memory only. |
+| **Cannot** | Authenticate users: the optional pairing code is a LAN gate, not login. Put HTTPS and real auth in front before exposing the server. |
+| **Bounded** | 50 messages, 100 drafts, 200 receipts, 500-character sends, 6 MB request body. Message text never enters receipts or logs. |
 
 For a G2 on the same Wi-Fi, the WebView must reach the server, so start it with
 `HOST=0.0.0.0` **and** set `GLANCE_PAIRING_CODE` (then open the app with
@@ -130,7 +158,7 @@ Requirements: **Node.js 20 or newer** (tested on 24.22.3), npm, and a browser.
 No Python, database or external service is required for the fixture demo.
 
 ```bash
-git clone <your-fork-url> glance-inbox
+git clone https://github.com/matrixneoaiagent/glance-inbox
 cd glance-inbox
 npm install
 
@@ -160,6 +188,35 @@ six-second undo window. It ends with `DEMO PASS` and checks:
 - unpinned chat is rejected,
 - receipts contain no message text.
 
+### Judge verification (exact output)
+
+```text
+$ npm test
+ℹ tests 81
+ℹ pass 81
+ℹ fail 0
+
+$ npm run demo
+...
+"noTextInReceipts": true
+}
+DEMO PASS
+
+$ npm run build
+✓ 13 modules transformed.
+✓ built in ...
+
+$ npm start
+[glance] fixtures mode: replayed 10 updates (6 accepted, 4 rejected)
+[glance] listening on http://127.0.0.1:8782 (mode=fixtures)
+[glance] web preview: http://localhost:8782/?web=1
+```
+
+Then open **http://localhost:8782/?web=1**, click **Swipe up** for the digest,
+**Tap** to start a voice reply, and try **UNDO** inside the six-second screen.
+Full copy/paste path, including simulator and live-bot checks:
+[`docs/judge-commands.md`](docs/judge-commands.md).
+
 For development with hot reload:
 
 ```bash
@@ -182,8 +239,10 @@ cp .env.example .env
 #   GLANCE_MODE=live
 ```
 
-The token is read only by `server/index.mjs`. It is never bundled into `dist/`,
-never returned by the API and scrubbed from errors.
+The token is read by the server process (`server/index.mjs`) and by the
+read-only `scripts/telegram-live.mjs` when you run it — both on your machine.
+It is never bundled into `dist/`, never returned by the API and scrubbed from
+errors.
 
 ### 2. Add the bot to the chats you want
 
@@ -199,12 +258,54 @@ chats, and this app does not try to bypass that.
   handles.
 - **DM:** start a conversation with the bot once; bots cannot initiate DMs.
 
+#### What the bot can and cannot see
+
+| Situation | What the bot receives | Why |
+|---|---|---|
+| Group, privacy mode **on** (BotFather default) | only commands/replies addressed to the bot | Telegram privacy mode |
+| Group, privacy mode **off** or bot is an admin | ordinary group messages | Telegram delivers them to the bot |
+| Channel where the bot is an administrator | `channel_post` updates | channels have no privacy-mode switch |
+| DM after you press Start | messages in that DM | bots cannot initiate a DM |
+| Chat the bot was never added to | nothing | Telegram does not expose it |
+| Messages from before the bot joined | nothing | the Bot API has no history |
+| Photos, files, stickers | caption only if present; media is not downloaded | the normalizer keeps text/captions, no attachment fetch |
+| Messages while the server is down | only for up to 24 hours | Telegram retains pending `getUpdates` for 24h |
+
+A bot is not a user account: it cannot read your other chats, cannot send as
+you, and cannot see deleted messages or media contents. The app never asks for
+your phone number, Telegram login code or MTProto session.
+
 ### 3. Find chat ids and pin them
 
 ```bash
 npm run telegram:live -- --limit 20
 # prints bot identity + the pending updates it can see, including chatId
 ```
+
+Expected shape (example values; ids come from your bot):
+
+```json
+{ "ok": true, "bot": { "id": 123456789, "username": "my_glance_bot", "first_name": "Glance" } }
+{
+  "ok": true,
+  "pendingUpdates": 2,
+  "messages": [
+    {
+      "updateId": 5001,
+      "chatId": "-1001234567890",
+      "chat": "Acme product - #standup",
+      "sender": "Dana",
+      "date": "2026-11-28T09:41:00.000Z",
+      "text": "Can you review the Q4 numbers before the 3pm call?"
+    }
+  ],
+  "note": "getUpdates returns only updates not yet confirmed by a running consumer; a webhook must be removed first."
+}
+```
+
+If the list is empty, send a fresh message in the chat, or stop any other
+process that is polling the same bot. If Telegram returns a 409, a webhook is
+set: remove it in BotFather or run once with `GLANCE_DELETE_WEBHOOK=1`.
 
 Put the ids in `fixtures/pins.json` (or set `GLANCE_PINS` as inline JSON):
 
@@ -368,13 +469,17 @@ All data routes require `x-glance-pair` when `GLANCE_PAIRING_CODE` is set;
 | GET | `/api/health` | mode, queue size, undo window, booleans only |
 | GET | `/api/inbox` | pinned messages, two-line `preview` only |
 | GET | `/api/digest` | at most three redacted channel bullets |
-| POST | `/api/draft` | `{ messageId, variant }` → rule/LLM draft |
+| POST | `/api/draft` | `{ messageId, chatId?, variant }` → rule/LLM draft |
 | POST | `/api/stt` | `{ audioBase64, mime, sampleRate }` → transcript or 503 |
-| POST | `/api/send` | `{ messageId, draftId?, text }` → scheduled job |
+| POST | `/api/send` | `{ messageId, chatId?, draftId?, text }` → scheduled job |
 | GET | `/api/send/:id` | status: pending/sending/sent/cancelled/failed |
 | POST | `/api/send/:id/undo` | cancel inside the window; `expired` after |
 | POST | `/api/replay` | fixtures mode only; replays stored fixture updates |
 | GET | `/api/receipts` | metadata-only receipts |
+
+Telegram message ids are unique per chat, not globally. Pass `chatId` with
+`messageId` when two pinned chats could reuse an id; the app does this. Calls
+without `chatId` still work for the single-chat case and are covered by tests.
 
 ## Tests
 
@@ -429,8 +534,11 @@ production HTTPS/CORS, iOS WebView, Even Hub store review.
 - Vite 5.4.11 and TypeScript 5.7.3 as build tooling.
 
 No other runtime libraries. The server uses Node built-ins (`node:http`,
-`node:crypto`, global `fetch`/`FormData`/`Blob`). The app code, manifest,
-fixtures, tests and docs were written during the hackathon.
+`node:crypto`, global `fetch`/`FormData`/`Blob`). **No Glance Inbox application
+code predates 23 November 2026**: the first commit in this repository is
+2026-11-28, and the app code, manifest, fixtures, tests and docs were written
+during the hackathon. The template, SDK, CLI, simulator and Bot API are the
+only pre-existing work.
 
 ## Limitations
 

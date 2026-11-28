@@ -13,8 +13,11 @@ $ npm test
 ℹ tests 81
 ℹ pass 81
 ℹ fail 0
-ℹ duration_ms ~6000
+ℹ duration_ms ~1300
 ```
+
+The suite has no fixed sleeps of its own; the wall time varies with the machine
+(about 1.2–1.8 s here). The six-second wait lives in `npm run demo`.
 
 ## Fixture demo
 
@@ -48,8 +51,8 @@ $ npm run build
 ✓ 13 modules transformed.
 dist/index.html                  0.55 kB
 dist/assets/index-*.css          4.15 kB
-dist/assets/index-*.js          23.76 kB
-dist/assets/bridge-*.js         83.46 kB
+dist/assets/index-*.js          23.85 kB
+dist/assets/bridge-*.js         83.50 kB
 ✓ built
 ```
 

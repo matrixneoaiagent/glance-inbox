@@ -1,13 +1,14 @@
 # Judge commands — copy/paste
 
 Everything below was run on the review machine unless marked **not run**.
-Node.js 20+ is required (tested on 24.22.3). The repository has no runtime
-dependencies; `npm install` is for Vite/TypeScript/SDK/CLI/simulator.
+Node.js 20+ is required (tested on 24.22.3). The server has no runtime
+dependencies; `npm install` is for Vite/TypeScript and the Even Hub SDK/CLI/
+simulator that the app bundle/build needs.
 
 ## 0. Get the repo
 
 ```bash
-git clone <public-repo-url> glance-inbox
+git clone https://github.com/matrixneoaiagent/glance-inbox
 cd glance-inbox
 node --version        # v20+ required
 npm install
