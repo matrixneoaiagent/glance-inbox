@@ -24,6 +24,8 @@ Built for **Heads Up: Even Realities Hackathon by TVM Ventures & Daos Hub**
 
 **Demo:** [68-second captioned simulator recording](https://matrixneoaiagent.github.io/glance-inbox/) · [MP4](docs/demo.mp4) · [what the video shows](docs/video.md).
 
+**Pitch deck:** [matrixneoaiagent.github.io/glance-inbox/pitch.html](https://matrixneoaiagent.github.io/glance-inbox/pitch.html) — six slides, keyboard navigation, print to PDF.
+
 **Interactive demo:** [**Try the static browser demo**](https://matrixneoaiagent.github.io/glance-inbox/demo/) — zero install, no server, no bot token, no network calls. It reuses the same 576 × 288 screen strings and reducer from `src/state/`, and every send is a labelled fixture. Deep links: `?scenario=digest`, `?scenario=undo`, `?scenario=unpinned`, `?scenario=undo-expired`.
 
 > Status: submission-ready local build. No production deployment, no real bot
