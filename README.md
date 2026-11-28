@@ -504,6 +504,8 @@ without `chatId` still work for the single-chat case and are covered by tests.
 
 The front-end logic (`src/state/*.js`) is plain ESM so the same code runs under
 `node --test` and inside Vite; no browser or SDK is needed for those tests.
+CI runs `npm ci`, `npm test` and `npm run build` on every push/PR
+(`.github/workflows/test.yml`).
 
 ## Verification performed
 
