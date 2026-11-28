@@ -84,11 +84,11 @@ reply by voice or an AI draft. Glance Inbox implements exactly that loop:
 
 **Public repository**
 
-> `<fill in: https://github.com/<user>/glance-inbox>`
+> https://github.com/matrixneoaiagent/glance-inbox
 
 **Demo video (≤ 3 minutes)**
 
-> `<fill in: YouTube/Loom URL>`
+> https://matrixneoaiagent.github.io/glance-inbox/ (68 s, captioned; MP4: https://matrixneoaiagent.github.io/glance-inbox/demo.mp4)
 
 **Optional `.ehpk`**
 

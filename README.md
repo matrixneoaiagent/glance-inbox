@@ -7,6 +7,8 @@ Built for **Heads Up: Even Realities Hackathon by TVM Ventures & Daos Hub**
 (DoraHacks 2477), track **01 Messaging & News**, also entered for the special
 **Best Telegram integration** prize.
 
+**Demo:** [68-second captioned simulator recording](https://matrixneoaiagent.github.io/glance-inbox/) · [MP4](docs/demo.mp4) · [what the video shows](docs/video.md).
+
 ![Glance Inbox in the Even Hub simulator](docs/screenshots/simulator-glasses.png)
 
 > Status: submission-ready local build. No production deployment, no real bot
