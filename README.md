@@ -20,6 +20,7 @@ Built for **Heads Up: Even Realities Hackathon by TVM Ventures & Daos Hub**
 - Pins are the inbox and the allow-list; an unpinned chat is rejected at ingestion and its text is not stored.
 - The bot token stays in the Node process; the queue is 50 messages in memory; receipts carry ids and character counts, not text.
 - Double tap exits through the system confirmation dialog. The G2 path is the SDK containers; the browser fallback renders the same strings.
+- The 68-second demo was recorded in the official Even Hub simulator; no hardware is claimed.
 
 **Demo:** [68-second captioned simulator recording](https://matrixneoaiagent.github.io/glance-inbox/) · [MP4](docs/demo.mp4) · [what the video shows](docs/video.md).
 
