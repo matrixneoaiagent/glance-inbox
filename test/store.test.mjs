@@ -42,4 +42,10 @@ test('drops the oldest message when the bound is reached', () => {
 
 test('messageKey is chat scoped', () => {
   assert.equal(messageKey({ chatId: '-1001', messageId: 7 }), '-1001:7');
+  const store = createMessageStore({ limit: 5 });
+  store.add(message(7, 700));
+  store.add({ ...message(7, 701), chatId: '-1002', text: 'same id, other chat' });
+  assert.equal(store.get(7).chatId, '-1001');
+  assert.equal(store.get(7, '-1002').text, 'same id, other chat');
+  assert.equal(store.get(7, '-1003'), null);
 });

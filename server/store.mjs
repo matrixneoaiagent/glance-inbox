@@ -56,8 +56,11 @@ export function createMessageStore({ limit = 50 } = {}) {
     all() {
       return items.slice();
     },
-    get(messageId) {
-      return items.find(item => String(item.messageId) === String(messageId)) ?? null;
+    get(messageId, chatId = null) {
+      return items.find(item =>
+        String(item.messageId) === String(messageId) &&
+        (chatId === null || chatId === undefined || String(item.chatId) === String(chatId))
+      ) ?? null;
     },
     clear() {
       items.length = 0;

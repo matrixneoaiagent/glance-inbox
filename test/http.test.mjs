@@ -57,9 +57,10 @@ test('replays fixtures, lists pinned messages, builds a digest and drafts', asyn
     const draft = await fetch(`${api.base}/api/draft`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ messageId: 101 }),
+      body: JSON.stringify({ messageId: 101, chatId: '-1001000000001' }),
     }).then(response => response.json());
     assert.equal(draft.ok, true);
+    assert.equal(draft.draft.chatId, '-1001000000001');
     assert.match(draft.draft.text, /take a look/);
   } finally {
     await api.close();

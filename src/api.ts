@@ -140,10 +140,10 @@ export const api = {
   digest() {
     return request<{ ok: boolean; digest: Digest }>('/api/digest').then(result => result.digest)
   },
-  draft(messageId: number, variant = 0) {
+  draft(messageId: number, variant = 0, chatId: string | null = null) {
     return request<{ ok: boolean; draft: Draft }>('/api/draft', {
       method: 'POST',
-      body: JSON.stringify({ messageId, variant }),
+      body: JSON.stringify({ messageId, variant, ...(chatId ? { chatId } : {}) }),
     }).then(result => result.draft)
   },
   stt(audioBase64: string, mime: string, sampleRate = 16000) {
@@ -152,10 +152,10 @@ export const api = {
       body: JSON.stringify({ audioBase64, mime, sampleRate }),
     })
   },
-  send(messageId: number, draftId: string | null, text: string) {
+  send(messageId: number, draftId: string | null, text: string, chatId: string | null = null) {
     return request<{ ok: boolean; sendId: string; executeAt: number; undoMs: number }>('/api/send', {
       method: 'POST',
-      body: JSON.stringify({ messageId, draftId, text }),
+      body: JSON.stringify({ messageId, draftId, text, ...(chatId ? { chatId } : {}) }),
     })
   },
   undo(sendId: string) {

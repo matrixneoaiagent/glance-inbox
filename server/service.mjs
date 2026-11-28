@@ -196,8 +196,8 @@ export function createService({
       return { ok: true, digest, receipt: entry };
     },
 
-    async createDraft({ messageId, variant = 0 } = {}) {
-      const message = store.get(messageId);
+    async createDraft({ messageId, chatId = null, variant = 0 } = {}) {
+      const message = store.get(messageId, chatId);
       if (!message) return { ok: false, reason: 'message_not_found' };
       const pin = pinFor(message.chatId);
       if (!pin) return { ok: false, reason: 'chat_not_pinned' };
@@ -233,8 +233,8 @@ export function createService({
       return draft ? publicDraft(draft) : null;
     },
 
-    scheduleSend({ messageId, draftId, text } = {}) {
-      const message = messageId !== undefined ? store.get(messageId) : null;
+    scheduleSend({ messageId, chatId: requestedChatId = null, draftId, text } = {}) {
+      const message = messageId !== undefined ? store.get(messageId, requestedChatId) : null;
       const draft = draftId ? drafts.get(draftId) : null;
       const chatId = String(draft?.chatId ?? message?.chatId ?? '');
       const pin = pinFor(chatId);

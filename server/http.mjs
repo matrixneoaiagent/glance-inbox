@@ -140,7 +140,11 @@ export function createHttpServer({ service, config, staticDir = null, sttClient 
       if (pathname === '/api/draft' && req.method === 'POST') {
         const body = await readJson(req);
         if (body.messageId === undefined) return sendJson(res, 400, { ok: false, error: 'messageId_required' });
-        const result = await service.createDraft({ messageId: body.messageId, variant: body.variant === 1 ? 1 : 0 });
+        const result = await service.createDraft({
+          messageId: body.messageId,
+          chatId: body.chatId ?? null,
+          variant: body.variant === 1 ? 1 : 0,
+        });
         return sendJson(res, result.ok ? 200 : 404, result);
       }
 
@@ -163,6 +167,7 @@ export function createHttpServer({ service, config, staticDir = null, sttClient 
         const body = await readJson(req);
         const result = service.scheduleSend({
           messageId: body.messageId,
+          chatId: body.chatId ?? null,
           draftId: body.draftId,
           text: body.text,
         });

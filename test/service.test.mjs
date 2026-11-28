@@ -58,6 +58,22 @@ test('creates and edits a deterministic draft', async () => {
   assert.equal(first.receipt.type, 'draft.generated');
   const second = await service.createDraft({ messageId: ingested.message.messageId, variant: 1 });
   assert.notEqual(first.draft.text, second.draft.text);
+
+  // Telegram message ids are unique per chat, not globally. A second pinned
+  // chat can legitimately reuse id 1000; chatId must disambiguate the lookup.
+  service.ingestUpdate(makeUpdate({
+    updateId: 999,
+    messageId: ingested.message.messageId,
+    chatId: '-1003',
+    text: 'Ring guide updated',
+  }));
+  const other = await service.createDraft({
+    messageId: ingested.message.messageId,
+    chatId: '-1003',
+  });
+  assert.equal(other.ok, true);
+  assert.equal(other.draft.chatId, '-1003');
+  assert.equal(other.draft.chatLabel, 'DESIGN');
 });
 
 test('schedules a send, allows undo inside the window, and never calls the bot', async () => {

@@ -108,7 +108,7 @@ async function loadInbox() {
 
 async function fallbackDraft(message: Message, notice: string) {
   try {
-    const draft = await api.draft(message.messageId, 0)
+    const draft = await api.draft(message.messageId, 0, message.chatId)
     dispatch({ type: 'DRAFT_READY', draft, notice })
   } catch (error) {
     dispatch({
@@ -190,7 +190,7 @@ async function finishRecording() {
 async function editDraft(draft: Draft) {
   try {
     const nextVariant = draft.variant === 1 ? 0 : 1
-    const next = await api.draft(draft.messageId, nextVariant)
+    const next = await api.draft(draft.messageId, nextVariant, draft.chatId)
     dispatch({ type: 'DRAFT_READY', draft: next, notice: 'ALTERNATE DRAFT' })
   } catch (error) {
     dispatch({ type: 'DRAFT_FAILED', error: { title: 'NO DRAFT', detail: (error as Error).message } })
@@ -235,7 +235,7 @@ async function watchSend(sendId: string) {
 
 async function confirmSend(draft: Draft) {
   try {
-    const scheduled = await api.send(draft.messageId, draft.draftId || null, draft.text)
+    const scheduled = await api.send(draft.messageId, draft.draftId || null, draft.text, draft.chatId)
     dispatch({
       type: 'SEND_SCHEDULED',
       sendId: scheduled.sendId,
